@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ball Runner Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1 class="title">BALL RUNNER</h1>
+    <div class="game-container">
+        <canvas id="gameCanvas" width="1200" height="650"></canvas>
+        <div class="ui">
+            <div id="score" class="score-glow">0</div>
+        </div>
+        <div id="hackButton" class="hack-dot"></div>
+        <div id="gameOver" class="hidden">
+            <h2>GAME OVER</h2>
+            <p><span id="restartMessage">Press SPACE to restart</span></p>
+        </div>
+    </div>
+    <div class="instructions">
+        <p>Press SPACE or UP ARROW to jump</p>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
