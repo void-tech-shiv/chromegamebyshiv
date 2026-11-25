@@ -1,0 +1,4 @@
+const {test}=require("node:test");const assert=require("node:assert/strict");const {createGame}=require("../engine.js");
+test("jump and landing",()=>{const g=createGame(()=>.5);g.reset();assert.equal(g.jump(),true);assert.equal(g.jump(),false);for(let i=0;i<120;i++)g.tick();assert.equal(g.s.grounded,true);assert.equal(g.s.y,374);});
+test("standard collision and practice bypass",()=>{const g=createGame(()=>.5);for(const mode of ["standard","practice"]){g.reset(mode);g.s.obstacles=[{x:100,w:35,h:45}];g.tick();assert.equal(g.s.phase,mode==="standard"?"over":"running");}});
+test("score, speed cap, cleanup, reset",()=>{const g=createGame(()=>.5);g.reset("practice");for(let i=0;i<30000;i++)g.tick();assert.equal(g.s.speed,620);assert.ok(g.s.score>0);assert.ok(g.s.obstacles.length<10);g.reset();assert.equal(g.s.score,0);assert.equal(g.s.obstacles.length,0);});
